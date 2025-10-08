@@ -1,0 +1,17 @@
+[package]
+name = "hello-microkernel"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+bootloader = "0.9.32"
+x86_64 = "0.14.11"   # <--- NEW dependency for IDT structures
+
+# Configure bootimage for building a bootable disk image
+[package.metadata.bootimage]
+build-command = [
+    "build",
+    "--target",
+    "x86_64-unknown-none",
+    "--release"
+]
